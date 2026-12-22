@@ -1,0 +1,57 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyHop | URL Shortener</title>
+    <link rel="stylesheet" href="{% static 'shortener/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">tinyhop.</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+
+            <h1>Shorten a link.<br>Share it anywhere.</h1>
+
+            <p>
+                Got a long URL? Paste it below and get a shorter
+                link that's easier to share.
+            </p>
+
+            <form method="POST" class="url-form">
+                {% csrf_token %}
+
+                <input
+                    type="url"
+                    name="original_url"
+                    placeholder="Paste your URL here"
+                    required
+                >
+
+                <button type="submit">Create short link</button>
+            </form>
+
+            {% if short_code %}
+                <div class="result">
+                    <p>Your link is ready.</p>
+
+                    <a href="/{{ short_code }}/" target="_blank">
+                        {{ request.scheme }}://{{ request.get_host }}/{{ short_code }}/
+                    </a>
+                </div>
+            {% endif %}
+
+        </section>
+    </main>
+
+</body>
+</html>
