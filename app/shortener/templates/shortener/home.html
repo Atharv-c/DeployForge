@@ -6,11 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TinyHop | URL Shortener</title>
-    <link rel="stylesheet" href="{% static 'shortener/style.css' %}">
+   <link rel="stylesheet" href="{% static 'shortener/style.css' %}?v=2">
 </head>
 
 <body>
-
     <header>
         <div class="container">
             <div class="logo">tinyhop.</div>
@@ -19,7 +18,6 @@
 
     <main class="container">
         <section class="hero">
-
             <h1>Shorten a link.<br>Share it anywhere.</h1>
 
             <p>
@@ -29,14 +27,12 @@
 
             <form method="POST" class="url-form">
                 {% csrf_token %}
-
                 <input
                     type="url"
                     name="original_url"
                     placeholder="Paste your URL here"
                     required
                 >
-
                 <button type="submit">Create short link</button>
             </form>
 
@@ -44,14 +40,34 @@
                 <div class="result">
                     <p>Your link is ready.</p>
 
-                    <a href="/{{ short_code }}/" target="_blank">
-                        {{ request.scheme }}://{{ request.get_host }}/{{ short_code }}/
-                    </a>
+                    <div class="copy-row">
+                        <a id="shortLink"
+                           href="/{{ short_code }}/"
+                           target="_blank">
+                            {{ request.scheme }}://{{ request.get_host }}/{{ short_code }}/
+                        </a>
+
+                        <button type="button" onclick="copyLink()">
+                            Copy
+                        </button>
+                    </div>
                 </div>
             {% endif %}
-
         </section>
     </main>
 
+    <script>
+        function copyLink() {
+            const link = document.getElementById("shortLink").href;
+
+            navigator.clipboard.writeText(link)
+                .then(function () {
+                    alert("Short link copied!");
+                })
+                .catch(function () {
+                    alert("Unable to copy the link.");
+                });
+        }
+    </script>
 </body>
 </html>
