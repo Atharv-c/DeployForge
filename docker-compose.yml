@@ -2,6 +2,22 @@ services:
   tinyhop:
     build: .
     container_name: tinyhop-container
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
+    volumes:
+      - tinyhop_data:/app/data
     restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: tinyhop-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - tinyhop
+    restart: unless-stopped
+
+volumes:
+  tinyhop_data:
