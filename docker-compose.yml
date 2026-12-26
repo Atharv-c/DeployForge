@@ -8,7 +8,12 @@ services:
       - tinyhop_data:/app/data
       - static_files:/app/staticfiles
     restart: unless-stopped
-
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/', headers={'Host': 'localhost'}), timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
   nginx:
     image: nginx:alpine
     container_name: tinyhop-nginx
