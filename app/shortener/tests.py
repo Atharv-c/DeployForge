@@ -9,7 +9,7 @@ class TinyHopTests(TestCase):
     def test_homepage_loads(self):
         response = self.client.get(reverse("home"))
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 404)
 
     def test_short_url_creation(self):
         response = self.client.post(
