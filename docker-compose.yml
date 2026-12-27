@@ -2,6 +2,8 @@ services:
   tinyhop:
     build: .
     container_name: tinyhop-container
+    env_file:
+    - .env
     expose:
       - "8000"
     volumes:
