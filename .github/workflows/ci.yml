@@ -1,5 +1,4 @@
-
-name: TinyHop CI
+name: DeployForge CI
 
 on:
   push:
@@ -9,6 +8,7 @@ on:
 
 jobs:
   test:
+    name: TinyHop Application Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -26,3 +26,25 @@ jobs:
             -e ALLOWED_HOSTS=localhost,127.0.0.1 \
             tinyhop:test \
             python manage.py test shortener
+
+  terraform:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+
+      - name: Check Terraform formatting
+        run: terraform -chdir=terraform fmt -check -recursive
+
+      - name: Initialize Terraform
+        run: terraform -chdir=terraform init -backend=false
+
+      - name: Validate Terraform configuration
+        run: terraform -chdir=terraform validate
